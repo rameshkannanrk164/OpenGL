@@ -3,6 +3,8 @@
 #include <sstream>
 #include <iostream>
 #include <string>
+#include "immintrin.h"
+
 
 MyFrame::MyFrame() : wxFrame(NULL, wxID_ANY, "3D Plotter", wxDefaultPosition,wxSize(800, 600)) {
 
@@ -67,7 +69,23 @@ void MyFrame::OnAddPoint(wxCommandEvent&) {
 void MyFrame::OnReadCSVAndAddPoints(wxCommandEvent&)
 {
 	if (csvinput->IsEmpty())
-		return;
+	{
+		float f1[8] = { 1,2,3,4,5,6,7,8 };
+		float f2[8] = { 12,23,34,45,56,67,78,89 };
+
+		__m256 a = _mm256_loadu_ps(f1);
+		__m256 b = _mm256_loadu_ps(f2);
+
+		__m256 res = _mm256_add_ps(a, b);
+
+		float f3[8];
+		_mm256_storeu_ps(f3, res);
+
+		f3[0] += 2;
+
+
+	}
+
 	std::string strCSV = csvinput->GetValue().ToStdString();
 
 	if (strCSV.empty())
